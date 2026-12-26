@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>POSBright - POS for shops and booking for venues</title>
-  <meta name="description" content="POSBright customises itself to your business type. Retail shops get POS, stock and installments. Play areas, courts, party rooms and gaming venues get bookings, live sessions and checkout." />
+  <title>POSBright - Online POS on your own devices</title>
+  <meta name="description" content="Online POS for shops and venues. Use your own computer and printer, check live status from anywhere, print branded receipts, and keep profit, income and expenses ready for tax." />
   <meta name="theme-color" content="#f6f8fb" />
   <script>
     (function () {
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=contact" />
   <link rel="preload" as="image" href="images/dashboard.png" />
   <link rel="preload" as="image" href="images/pos.png" />
   <link rel="preload" as="image" href="images/check-in.png" />
@@ -46,7 +46,7 @@
         <a href="#who" data-i18n="navWho">Who it's for</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary" href="https://app.posbright.com" data-i18n="navCta">Open the app</a>
+        <a class="btn btn-primary" href="https://app.posbright.com" target="_blank" rel="noopener noreferrer" data-i18n="navCta">Open the app</a>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" class="active" data-lang="en">EN</button>
           <button type="button" data-lang="si">සිං</button>
@@ -63,95 +63,138 @@
 
   <section class="hero">
     <div class="wrap hero-intro">
-      <div class="eyebrow" data-i18n="eyebrow">Retail POS or venue booking · Pick your business type</div>
-      <h1 data-i18n="heroTitle">One system. Set up as a shop till or a booking desk.</h1>
-      <p class="lead" data-i18n="heroLead">POSBright customises itself to your business. Retail shops get stock, cash and installment sales. Play areas, courts, party rooms and gaming venues get bookings, live timers and checkout.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="https://app.posbright.com" data-i18n="ctaPrimary">Open the app</a>
-        <a class="btn btn-ghost btn-lg" href="#types" data-i18n="ctaSecondary">See both setups</a>
-      </div>
+      <div class="eyebrow" data-i18n="eyebrow">Online POS on your own devices · Live from anywhere</div>
+      <h1 data-i18n="heroTitle">Your computer. Your printer. Your till, live from anywhere.</h1>
+      <p class="lead" data-i18n="heroLead">POSBright is an online POS. Run it on the computer and printer you already own - no locked hardware. Check live sales, stock and bookings wherever you are in the world.</p>
       <div class="hero-points">
-        <span><i class="bi bi-check-circle-fill"></i> <span data-i18n="point1">Retail POS with stock and installments</span></span>
-        <span><i class="bi bi-check-circle-fill"></i> <span data-i18n="point2">Bookings, timers and session checkout</span></span>
-        <span><i class="bi bi-check-circle-fill"></i> <span data-i18n="point3">English, Sinhala and Tamil</span></span>
+        <span><i class="bi bi-check-circle-fill"></i> <span data-i18n="point1">Use your own computer and printer</span></span>
+        <span><i class="bi bi-check-circle-fill"></i> <span data-i18n="point2">Live business status from anywhere</span></span>
+        <span><i class="bi bi-check-circle-fill"></i> <span data-i18n="point3">Branded receipts, profit, and an action log</span></span>
       </div>
     </div>
     <div class="wrap" id="screens">
-      <div class="demo-toolbar">
-        <p class="demo-hint" data-i18n="demoHint">Look around the product for your business type</p>
-        <div class="mode-switch" role="tablist" aria-label="Business type">
-          <button type="button" class="mode-btn active" data-mode="retail" data-i18n="modeRetail" role="tab" aria-selected="true">Retail shop</button>
-          <button type="button" class="mode-btn" data-mode="booking" data-i18n="modeBooking" role="tab" aria-selected="false">Booking venue</button>
+      <div class="type-picker" id="typePicker">
+        <div class="type-picker-head">
+          <p class="type-picker-kicker" data-i18n="pickKicker">Choose your business type</p>
+          <h2 data-i18n="pickTitle">Which one are you?</h2>
+          <p data-i18n="pickLead">Pick Retail shop or Booking venue. We'll open the matching POS screens for you.</p>
+        </div>
+        <div class="biz-toggle biz-toggle--lg" role="radiogroup" aria-label="Business type">
+          <span class="biz-toggle-thumb" aria-hidden="true"></span>
+          <button type="button" class="biz-toggle-opt" data-mode="retail" role="radio" aria-checked="false">
+            <i class="bi bi-shop" aria-hidden="true"></i>
+            <span data-i18n="pickRetailTitle">Retail shop</span>
+          </button>
+          <button type="button" class="biz-toggle-opt" data-mode="booking" role="radio" aria-checked="false">
+            <i class="bi bi-calendar-week" aria-hidden="true"></i>
+            <span data-i18n="pickBookingTitle">Booking venue</span>
+          </button>
         </div>
       </div>
-      <div class="product-demo" id="productDemo">
-        <div class="demo-chrome">
-          <b></b><b></b><b></b>
-          <span id="demoTitle">POSBright · Retail</span>
-        </div>
-        <div class="demo-frame">
-          <img id="demoScreen" src="images/dashboard.png" alt="POSBright retail dashboard" />
-          <nav class="demo-sidebar" id="demoSidebar" aria-label="Product screens"></nav>
+      <div class="demo-stage" id="demoStage">
+        <div class="product-demo" id="productDemo">
+          <div class="demo-chrome">
+            <b></b><b></b><b></b>
+            <span id="demoTitle">POSBright · Retail</span>
+            <span class="demo-hint" data-i18n="demoHint">Click a screen on the left</span>
+          </div>
+          <div class="demo-frame" id="demoFrame">
+            <div class="demo-scroll">
+              <img id="demoScreen" src="images/dashboard.png" alt="POSBright retail dashboard" />
+            </div>
+            <nav class="demo-tabs" id="demoTabs" aria-label="Primary screens"></nav>
+            <nav class="demo-sidebar" id="demoSidebar" aria-label="Product screens"></nav>
+            <div class="demo-coach" id="demoCoach" hidden>
+              <p class="demo-coach-card">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                <span data-i18n="demoCoach">Pick a screen in the menu</span>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
     <div class="wrap stats">
-      <div class="stat"><strong data-i18n="stat1">2 setups</strong><span data-i18n="stat1s">Retail POS or venue booking</span></div>
-      <div class="stat"><strong data-i18n="stat2">Installments</strong><span data-i18n="stat2s">Plans, due dates, and collections</span></div>
-      <div class="stat"><strong data-i18n="stat3">Live sessions</strong><span data-i18n="stat3s">Check-in, timers, and extensions</span></div>
-      <div class="stat"><strong data-i18n="stat4">Staff roles</strong><span data-i18n="stat4s">Owner, teller, inventory, reports</span></div>
+      <div class="stat"><strong data-i18n="stat1">Your devices</strong><span data-i18n="stat1s">Computer and printer - no hardware lock-in</span></div>
+      <div class="stat"><strong data-i18n="stat2">Live anywhere</strong><span data-i18n="stat2s">Check the till from any country</span></div>
+      <div class="stat"><strong data-i18n="stat3">Profit and tax</strong><span data-i18n="stat3s">Buy price, sell price, income, expenses</span></div>
+      <div class="stat"><strong data-i18n="stat4">Action log</strong><span data-i18n="stat4s">Every till action recorded to cut fraud</span></div>
     </div>
   </section>
 
   <section class="section" id="types">
     <div class="wrap">
-      <h2 data-i18n="typesTitle">Customise POSBright to your business type</h2>
-      <p class="section-lead" data-i18n="typesLead">At sign-up you choose Retail or Booking. The menus, till and reports follow that choice, so a shop does not see court bookings and a play area does not see installment plans.</p>
+      <h2 data-i18n-biz="typesTitle">Customise POSBright to your business type</h2>
+      <p class="section-lead" data-i18n-biz="typesLead">At sign-up you choose Retail or Booking. The menus, till and reports follow that choice, so a shop does not see court bookings and a play area does not see installment plans.</p>
       <div class="type-grid">
-        <article class="type-card">
-          <div class="icon"><i class="bi bi-shop"></i></div>
-          <h3 data-i18n="typeRetail">Retail</h3>
-          <p data-i18n="typeRetailBody">Groceries, electronics, furniture, phones and any shop that sells stock. Cash bills, installment plans, returns, promotions and live inventory.</p>
-          <ul>
-            <li data-i18n="typeRetailLi1">POS register with cash and installment sales</li>
-            <li data-i18n="typeRetailLi2">Items, categories, stock and low-stock alerts</li>
-            <li data-i18n="typeRetailLi3">Installment collections and branded receipts</li>
-          </ul>
+        <article class="type-card type-card--retail" data-biz-col="retail" data-pick-mode="retail">
+          <div class="type-card-photo">
+            <img src="images/scene-shop.jpg" alt="Electronics and phone shop floor with a checkout counter" />
+          </div>
+          <div class="type-card-body">
+            <div class="icon"><i class="bi bi-shop"></i></div>
+            <h3 data-i18n="typeRetail">Retail</h3>
+            <p data-i18n="typeRetailBody">Groceries, electronics, furniture, phones and any shop that sells stock. Cash bills, installment plans, returns, promotions and live inventory.</p>
+            <ul>
+              <li data-i18n="typeRetailLi1">POS register with cash and installment sales</li>
+              <li data-i18n="typeRetailLi2">Items, categories, stock and low-stock alerts</li>
+              <li data-i18n="typeRetailLi3">Installment collections and branded receipts</li>
+            </ul>
+            <button type="button" class="btn btn-ghost type-card-cta" data-pick-mode="retail" data-i18n="pickRetailCta">Show the shop POS</button>
+          </div>
         </article>
-        <article class="type-card">
-          <div class="icon"><i class="bi bi-calendar-week"></i></div>
-          <h3 data-i18n="typeBooking">Booking</h3>
-          <p data-i18n="typeBookingBody">Venues that sell time on a court, lane, room or play area. Resources, timed packages, a day calendar, walk-in check-in and session checkout.</p>
-          <ul>
-            <li data-i18n="typeBookingLi1">Book ahead or start a walk-in on the spot</li>
-            <li data-i18n="typeBookingLi2">Live timers, +30 min extensions and overdue alerts</li>
-            <li data-i18n="typeBookingLi3">Optional drinks, snacks and socks at the same till</li>
-          </ul>
+        <article class="type-card type-card--booking" data-biz-col="booking" data-pick-mode="booking">
+          <div class="type-card-photo">
+            <img src="images/scene-play.jpg" alt="Indoor kids play area with padded climbing frames" />
+          </div>
+          <div class="type-card-body">
+            <div class="icon"><i class="bi bi-calendar-week"></i></div>
+            <h3 data-i18n="typeBooking">Booking</h3>
+            <p data-i18n="typeBookingBody">Venues that sell time on a court, lane, room or play area. Resources, timed packages, a day calendar, walk-in check-in and session checkout.</p>
+            <ul>
+              <li data-i18n="typeBookingLi1">Book ahead or start a walk-in on the spot</li>
+              <li data-i18n="typeBookingLi2">Live timers, +30 min extensions and overdue alerts</li>
+              <li data-i18n="typeBookingLi3">Optional drinks, snacks and socks at the same till</li>
+            </ul>
+            <button type="button" class="btn btn-ghost type-card-cta" data-pick-mode="booking" data-i18n="pickBookingCta">Show the venue desk</button>
+          </div>
         </article>
       </div>
-      <div class="venue-block">
+      <div class="venue-block" data-biz-show="booking">
         <h3 data-i18n="venueTitle">Booking venues also pick the kind of place</h3>
         <p data-i18n="venueLead">The venue type changes the wording, sample setup and default booking style. A play area talks about zones and children. A sports centre talks about courts and players.</p>
         <div class="venue-grid">
           <article>
-            <i class="bi bi-balloon"></i>
-            <strong data-i18n="venuePlay">Indoor play area</strong>
-            <span data-i18n="venuePlayS">Soft play, trampoline parks and kids zones</span>
+            <img src="images/scene-play.jpg" alt="Soft play and kids indoor play zone" />
+            <div class="venue-copy">
+              <i class="bi bi-balloon"></i>
+              <strong data-i18n="venuePlay">Indoor play area</strong>
+              <span data-i18n="venuePlayS">Soft play, trampoline parks and kids zones</span>
+            </div>
           </article>
           <article>
-            <i class="bi bi-trophy"></i>
-            <strong data-i18n="venueSports">Sports courts</strong>
-            <span data-i18n="venueSportsS">Padel, futsal, badminton and tennis</span>
+            <img src="images/scene-court.jpg" alt="Indoor sports courts" />
+            <div class="venue-copy">
+              <i class="bi bi-trophy"></i>
+              <strong data-i18n="venueSports">Sports courts</strong>
+              <span data-i18n="venueSportsS">Padel, futsal, badminton and tennis</span>
+            </div>
           </article>
           <article>
-            <i class="bi bi-gift"></i>
-            <strong data-i18n="venueParty">Party and event rooms</strong>
-            <span data-i18n="venuePartyS">Birthday parties, meeting and event rooms</span>
+            <img src="images/scene-party.jpg" alt="Kids birthday party venue" />
+            <div class="venue-copy">
+              <i class="bi bi-gift"></i>
+              <strong data-i18n="venueParty">Party and event rooms</strong>
+              <span data-i18n="venuePartyS">Birthday parties, meeting and event rooms</span>
+            </div>
           </article>
           <article>
-            <i class="bi bi-controller"></i>
-            <strong data-i18n="venueGame">Gaming, VR and bowling</strong>
-            <span data-i18n="venueGameS">Bowling lanes, VR booths and gaming rooms</span>
+            <img src="images/scene-game.jpg" alt="Bowling lanes and a VR gaming lounge" />
+            <div class="venue-copy">
+              <i class="bi bi-controller"></i>
+              <strong data-i18n="venueGame">Gaming, VR and bowling</strong>
+              <span data-i18n="venueGameS">Bowling lanes, VR booths and gaming rooms</span>
+            </div>
           </article>
         </div>
       </div>
@@ -159,161 +202,318 @@
   </section>
 
   <section class="section alt" id="product">
-    <div class="wrap tour">
-      <article class="tour-row">
-        <div class="tour-copy">
-          <div class="kicker" data-i18n="posKicker">Retail POS</div>
-          <h3 data-i18n="posTitle">A counter that keeps moving</h3>
-          <p data-i18n="posBody">Cashiers pick products by category, apply promotions, hold a bill, and finish cash or installment sales without leaving the register.</p>
-          <ul>
-            <li data-i18n="posLi1">Cash sale, installment sale, and installment payment modes</li>
-            <li data-i18n="posLi2">Live stock counts on every product card</li>
-            <li data-i18n="posLi3">Hold, void, and print a branded receipt</li>
-          </ul>
-        </div>
-        <div class="shot">
-          <div class="shot-bar"><b></b><b></b><b></b></div>
-          <img src="images/pos.png" alt="POS register in dark theme with cash sale products and category sidebar" />
-        </div>
-      </article>
+    <div class="wrap">
+      <p class="split-kicker" data-i18n="commonKicker">Both types</p>
+      <h2 data-i18n-biz="prodTitle">See the till, then the tools that change</h2>
+      <p class="section-lead" data-i18n-biz="prodLead">Reports sit in one place for every business. Shop screens and venue screens sit side by side, so the difference is obvious.</p>
 
-      <article class="tour-row reverse">
-        <div class="tour-copy">
-          <div class="kicker" data-i18n="invKicker">Inventory</div>
-          <h3 data-i18n="invTitle">Stock you can trust before you sell</h3>
-          <p data-i18n="invBody">Add items, track selling price, see low stock, and keep returned goods separate from what you can sell again.</p>
-          <ul>
-            <li data-i18n="invLi1">Search by name or barcode</li>
-            <li data-i18n="invLi2">Low-stock alerts for the owner</li>
-            <li data-i18n="invLi3">Return quantity tracked beside sellable stock</li>
-          </ul>
-        </div>
-        <div class="shot">
-          <div class="shot-bar"><b></b><b></b><b></b></div>
-          <img src="images/inventory.png" alt="Inventory management table in dark theme with products, stock and return counts" />
-        </div>
-      </article>
+      <div class="tour tour-common">
+        <article class="tour-row">
+          <div class="tour-copy">
+            <div class="kicker" data-i18n="repKicker">Sales report</div>
+            <h3 data-i18n="repTitle">Income, expenses, and profit in one place</h3>
+            <p data-i18n="repBody">See cash in, costs out, and profit. Retail shops see cash, down payments and installment collections. Booking venues see session and package sales. Your accountant can use these figures at year end for tax.</p>
+            <ul>
+              <li data-i18n="repLi1">Today, this week, this month, overall</li>
+              <li data-i18n="repLi2">Filter by item, teller, date, and sale vs return</li>
+              <li data-i18n="repLi3">Profit from buy price vs sell price on every line</li>
+            </ul>
+          </div>
+          <div class="shot">
+            <div class="shot-bar"><b></b><b></b><b></b></div>
+            <img src="images/sales-report.png" alt="Sales report in dark theme with cash sales, profit, and income cards" />
+          </div>
+        </article>
+      </div>
 
-      <article class="tour-row">
-        <div class="tour-copy">
-          <div class="kicker" data-i18n="bookKicker">Booking calendar</div>
-          <h3 data-i18n="bookTitle">See the day before the guest arrives</h3>
-          <p data-i18n="bookBody">Booking venues get a week calendar instead of a stock till. Reserve a zone, court or party room, and keep shared play floors from going over capacity.</p>
-          <ul>
-            <li data-i18n="bookLi1">Week and month views for every resource</li>
-            <li data-i18n="bookLi2">Shared halls show places left, such as 2 / 40</li>
-            <li data-i18n="bookLi3">Party rooms and courts book as a whole</li>
-          </ul>
+      <div class="split-head">
+        <div class="split-head-copy">
+          <p class="split-kicker" data-i18n="splitKicker">What changes</p>
+          <h3 data-i18n-biz="splitTitle">Shop tools on the left. Venue tools on the right.</h3>
+          <p data-i18n-biz="splitLead">Same card layout on both sides. Flip the toggle to highlight your type.</p>
         </div>
-        <div class="shot">
-          <div class="shot-bar"><b></b><b></b><b></b></div>
-          <img src="images/bookings.png" alt="Booking calendar for a play area with a live session and a party booking" />
+        <div class="biz-toggle" role="radiogroup" aria-label="Business type">
+          <span class="biz-toggle-thumb" aria-hidden="true"></span>
+          <button type="button" class="biz-toggle-opt" data-mode="retail" role="radio" aria-checked="false">
+            <i class="bi bi-shop" aria-hidden="true"></i>
+            <span data-i18n="pickRetailTitle">Retail shop</span>
+          </button>
+          <button type="button" class="biz-toggle-opt" data-mode="booking" role="radio" aria-checked="false">
+            <i class="bi bi-calendar-week" aria-hidden="true"></i>
+            <span data-i18n="pickBookingTitle">Booking venue</span>
+          </button>
         </div>
-      </article>
-
-      <article class="tour-row reverse">
-        <div class="tour-copy">
-          <div class="kicker" data-i18n="checkKicker">Live check-in</div>
-          <h3 data-i18n="checkTitle">Walk-ins, timers and checkout on one board</h3>
-          <p data-i18n="checkBody">Front desk staff start a walk-in, check in a booked guest, extend by 30 minutes, add snacks, and take payment when the session ends.</p>
-          <ul>
-            <li data-i18n="checkLi1">Playing and arriving cards with a live clock</li>
-            <li data-i18n="checkLi2">Capacity for shared floors and exclusive rooms</li>
-            <li data-i18n="checkLi3">Add-ons such as drinks on the same bill</li>
-          </ul>
+      </div>
+      <div class="split-grid">
+        <div class="split-col split-col--retail" data-biz-col="retail">
+          <div class="split-col-head">
+            <img src="images/scene-shop.jpg" alt="" />
+            <div>
+              <span data-i18n="splitRetailEyebrow">Retail shop</span>
+              <strong data-i18n="typeRetail">Retail</strong>
+            </div>
+          </div>
+          <article class="tour-mini">
+            <div class="tour-copy">
+              <div class="kicker" data-i18n="posKicker">Retail POS</div>
+              <h3 data-i18n="posTitle">A counter that keeps moving</h3>
+              <p data-i18n="posBody">Cashiers pick products by category, apply promotions, hold a bill, and finish cash or installment sales without leaving the register.</p>
+              <ul>
+                <li data-i18n="posLi1">Cash sale, installment sale, and installment payment modes</li>
+                <li data-i18n="posLi2">Live stock counts on every product card</li>
+                <li data-i18n="posLi3">Hold, void, and print a branded receipt</li>
+              </ul>
+            </div>
+            <div class="shot">
+              <div class="shot-bar"><b></b><b></b><b></b></div>
+              <img src="images/pos.png" alt="POS register in dark theme with cash sale products and category sidebar" />
+            </div>
+          </article>
+          <article class="tour-mini">
+            <div class="tour-copy">
+              <div class="kicker" data-i18n="invKicker">Inventory</div>
+              <h3 data-i18n="invTitle">Buy price, sell price, and profit on every item</h3>
+              <p data-i18n="invBody">Add items with a buying price and a selling price. POSBright calculates the profit, flags low stock, and keeps returned goods separate from what you can sell again.</p>
+              <ul>
+                <li data-i18n="invLi1">Search by name or barcode</li>
+                <li data-i18n="invLi2">Buying price, selling price, and profit</li>
+                <li data-i18n="invLi3">Low-stock alerts and return quantity beside sellable stock</li>
+              </ul>
+            </div>
+            <div class="shot">
+              <div class="shot-bar"><b></b><b></b><b></b></div>
+              <img src="images/inventory.png" alt="Inventory management table in dark theme with products, stock and return counts" />
+            </div>
+          </article>
+          <button type="button" class="btn btn-ghost split-col-cta" data-pick-mode="retail" data-i18n="pickRetailCta">Show the shop POS</button>
         </div>
-        <div class="shot">
-          <div class="shot-bar"><b></b><b></b><b></b></div>
-          <img src="images/check-in.png" alt="Check-in board with a playing session timer and an arriving party booking" />
+        <div class="split-col split-col--booking" data-biz-col="booking">
+          <div class="split-col-head">
+            <img src="images/scene-court.jpg" alt="" />
+            <div>
+              <span data-i18n="splitBookingEyebrow">Booking venue</span>
+              <strong data-i18n="typeBooking">Booking</strong>
+            </div>
+          </div>
+          <article class="tour-mini">
+            <div class="tour-copy">
+              <div class="kicker" data-i18n="bookKicker">Booking calendar</div>
+              <h3 data-i18n="bookTitle">See the day before the guest arrives</h3>
+              <p data-i18n="bookBody">Booking venues get a week calendar instead of a stock till. Reserve a zone, court or party room, and keep shared play floors from going over capacity.</p>
+              <ul>
+                <li data-i18n="bookLi1">Week and month views for every resource</li>
+                <li data-i18n="bookLi2">Shared halls show places left, such as 2 / 40</li>
+                <li data-i18n="bookLi3">Party rooms and courts book as a whole</li>
+              </ul>
+            </div>
+            <div class="shot">
+              <div class="shot-bar"><b></b><b></b><b></b></div>
+              <img src="images/bookings.png" alt="Booking calendar for a play area with a live session and a party booking" />
+            </div>
+          </article>
+          <article class="tour-mini">
+            <div class="tour-copy">
+              <div class="kicker" data-i18n="checkKicker">Live check-in</div>
+              <h3 data-i18n="checkTitle">Walk-ins, timers and checkout on one board</h3>
+              <p data-i18n="checkBody">Front desk staff start a walk-in, check in a booked guest, extend by 30 minutes, add snacks, and take payment when the session ends.</p>
+              <ul>
+                <li data-i18n="checkLi1">Playing and arriving cards with a live clock</li>
+                <li data-i18n="checkLi2">Capacity for shared floors and exclusive rooms</li>
+                <li data-i18n="checkLi3">Add-ons such as drinks on the same bill</li>
+              </ul>
+            </div>
+            <div class="shot">
+              <div class="shot-bar"><b></b><b></b><b></b></div>
+              <img src="images/check-in.png" alt="Check-in board with a playing session timer and an arriving party booking" />
+            </div>
+          </article>
+          <button type="button" class="btn btn-ghost split-col-cta" data-pick-mode="booking" data-i18n="pickBookingCta">Show the venue desk</button>
         </div>
-      </article>
-
-      <article class="tour-row">
-        <div class="tour-copy">
-          <div class="kicker" data-i18n="repKicker">Sales report</div>
-          <h3 data-i18n="repTitle">See cash, collections, and profit clearly</h3>
-          <p data-i18n="repBody">Owners don't guess. Retail shops see cash, down payments and installment collections. Booking venues see session and package sales in the same ledger.</p>
-          <ul>
-            <li data-i18n="repLi1">Today, this week, this month, overall</li>
-            <li data-i18n="repLi2">Filter by item, teller, date, and sale vs return</li>
-            <li data-i18n="repLi3">Works for shops that mix cash and credit, and for venues that sell time</li>
-          </ul>
-        </div>
-        <div class="shot">
-          <div class="shot-bar"><b></b><b></b><b></b></div>
-          <img src="images/sales-report.png" alt="Sales report in dark theme with cash sales, profit, and income cards" />
-        </div>
-      </article>
+      </div>
     </div>
   </section>
 
   <section class="section" id="features">
     <div class="wrap">
-      <h2 data-i18n="featTitle">The tools change with the business, the rest stays shared</h2>
-      <p class="section-lead" data-i18n="featLead">Customers, staff, receipts, promotions and reports stay in one product. Retail and booking each get the screens they actually use.</p>
-      <div class="features">
-        <article class="feature">
-          <div class="icon"><i class="bi bi-calendar2-check"></i></div>
-          <h3 data-i18n="f1t">Installment plans</h3>
-          <p data-i18n="f1d">Retail shops create a plan at the counter, collect the down payment, then record monthly payments and see what is still due.</p>
+      <p class="split-kicker" data-i18n="featCommonKicker">Everyone gets these</p>
+      <h2 data-i18n-biz="featTitle">Online POS, branded receipts, and books your accountant can use</h2>
+      <p class="section-lead" data-i18n-biz="featLead">Run the till on your own devices, see live status from anywhere, print a receipt unique to your business, and keep income, expenses and profit ready for year-end tax.</p>
+      <div class="features features-common">
+        <article class="feature highlight">
+          <div class="icon"><i class="bi bi-laptop"></i></div>
+          <div>
+            <h3 data-i18n="f7t">Your own computer and printer</h3>
+            <p data-i18n="f7d">This is an online POS. Use the computer and printer you already own. There are no device restrictions and no special hardware you have to buy.</p>
+          </div>
         </article>
-        <article class="feature">
-          <div class="icon"><i class="bi bi-stopwatch"></i></div>
-          <h3 data-i18n="f2t">Timed packages</h3>
-          <p data-i18n="f2d">Booking venues sell 1 hour of play, 90 minutes on a court, or a 2 hour party, with a priced extension when guests stay longer.</p>
+        <article class="feature highlight">
+          <div class="icon"><i class="bi bi-globe2"></i></div>
+          <div>
+            <h3 data-i18n="f8t">Live status from anywhere</h3>
+            <p data-i18n="f8d">Check the till from home, from another branch, or from another country. Sales, stock and bookings update live, so you always see the business as it is now.</p>
+          </div>
         </article>
-        <article class="feature">
+        <article class="feature highlight">
           <div class="icon"><i class="bi bi-receipt"></i></div>
-          <h3 data-i18n="f3t">Your receipt, your brand</h3>
-          <p data-i18n="f3d">Logo, slogan, paper size, QR, and footer. Print a receipt that looks like your shop or venue, not a generic slip.</p>
+          <div>
+            <h3 data-i18n="f3t">Your receipt, unique to your business</h3>
+            <p data-i18n="f3d">Add your logo, slogan, company name, QR and footer. Pick the printer paper size from the options we give you, so every slip looks like your shop.</p>
+          </div>
+        </article>
+        <article class="feature highlight">
+          <div class="icon"><i class="bi bi-calculator"></i></div>
+          <div>
+            <h3 data-i18n="f10t">Income, expenses, year-end tax</h3>
+            <p data-i18n="f10d">Income and expenses sit in one place. Your accountant can use the figures at year end without rebuilding the year from paper slips.</p>
+          </div>
+        </article>
+        <article class="feature highlight">
+          <div class="icon"><i class="bi bi-percent"></i></div>
+          <div>
+            <h3 data-i18n="f6t">Discounts cashiers can give</h3>
+            <p data-i18n="f6d">Cashiers apply discounts at the till. Admins and managers set which discounts are allowed, so the counter stays fast and under control.</p>
+          </div>
+        </article>
+        <article class="feature highlight">
+          <div class="icon"><i class="bi bi-journal-check"></i></div>
+          <div>
+            <h3 data-i18n="f11t">Every action is logged</h3>
+            <p data-i18n="f11d">Sales, discounts, voids and price changes are recorded. Open the log whenever you want. That trail helps stop POS fraud.</p>
+          </div>
         </article>
         <article class="feature">
           <div class="icon"><i class="bi bi-people"></i></div>
-          <h3 data-i18n="f4t">Roles for the whole team</h3>
-          <p data-i18n="f4d">Owners see profit and settings. Tellers get a fast PIN login. Inventory, bookings and reports stay permission-based.</p>
+          <div>
+            <h3 data-i18n="f4t">Roles for the whole team</h3>
+            <p data-i18n="f4d">Owners see profit and settings. Tellers get a fast PIN login. Inventory, bookings and reports stay permission-based.</p>
+          </div>
         </article>
         <article class="feature">
           <div class="icon"><i class="bi bi-translate"></i></div>
-          <h3 data-i18n="f5t">English, Sinhala and Tamil</h3>
-          <p data-i18n="f5d">Switch language on the counter. Staff and customers can work in the language they actually use.</p>
+          <div>
+            <h3 data-i18n="f5t">English, Sinhala and Tamil</h3>
+            <p data-i18n="f5d">Switch language on the counter. Staff and customers can work in the language they actually use.</p>
+          </div>
         </article>
-        <article class="feature">
-          <div class="icon"><i class="bi bi-percent"></i></div>
-          <h3 data-i18n="f6t">Promotions at checkout</h3>
-          <p data-i18n="f6d">Percentage offers on items, categories or packages apply automatically - no mental math at the till.</p>
-        </article>
+      </div>
+
+      <div class="split-head">
+        <div class="split-head-copy">
+          <p class="split-kicker" data-i18n="splitKicker">What changes</p>
+          <h3 data-i18n="typeFeatTitle">Tools that belong to one type</h3>
+          <p data-i18n="typeFeatLead">Read down one column. Flip the toggle to highlight your type.</p>
+        </div>
+        <div class="biz-toggle" role="radiogroup" aria-label="Business type">
+          <span class="biz-toggle-thumb" aria-hidden="true"></span>
+          <button type="button" class="biz-toggle-opt" data-mode="retail" role="radio" aria-checked="false">
+            <i class="bi bi-shop" aria-hidden="true"></i>
+            <span data-i18n="pickRetailTitle">Retail shop</span>
+          </button>
+          <button type="button" class="biz-toggle-opt" data-mode="booking" role="radio" aria-checked="false">
+            <i class="bi bi-calendar-week" aria-hidden="true"></i>
+            <span data-i18n="pickBookingTitle">Booking venue</span>
+          </button>
+        </div>
+      </div>
+      <div class="split-grid">
+        <div class="split-col split-col--retail" data-biz-col="retail">
+          <div class="split-col-head">
+            <img src="images/scene-shop.jpg" alt="" />
+            <div>
+              <span data-i18n="splitRetailEyebrow">Retail shop</span>
+              <strong data-i18n="typeRetail">Retail</strong>
+            </div>
+          </div>
+          <article class="feature highlight">
+            <div class="icon"><i class="bi bi-calendar2-check"></i></div>
+            <h3 data-i18n="f1t">Installment plans</h3>
+            <p data-i18n="f1d">Retail shops create a plan at the counter, collect the down payment, then record monthly payments and see what is still due.</p>
+          </article>
+          <article class="feature highlight">
+            <div class="icon"><i class="bi bi-graph-up-arrow"></i></div>
+            <h3 data-i18n="f9t">Buy price, sell price, profit</h3>
+            <p data-i18n="f9d">Enter the buying price and the selling price on each item. POSBright calculates the profit on every sale, so you know what you actually made.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><i class="bi bi-box-seam"></i></div>
+            <h3 data-i18n="f12t">Live stock and low-stock alerts</h3>
+            <p data-i18n="f12d">Items, categories, barcodes, and a warning when quantity drops. Returns stay separate from what you can sell.</p>
+          </article>
+        </div>
+        <div class="split-col split-col--booking" data-biz-col="booking">
+          <div class="split-col-head">
+            <img src="images/scene-party.jpg" alt="" />
+            <div>
+              <span data-i18n="splitBookingEyebrow">Booking venue</span>
+              <strong data-i18n="typeBooking">Booking</strong>
+            </div>
+          </div>
+          <article class="feature highlight">
+            <div class="icon"><i class="bi bi-stopwatch"></i></div>
+            <h3 data-i18n="f2t">Timed packages</h3>
+            <p data-i18n="f2d">Booking venues sell 1 hour of play, 90 minutes on a court, or a 2 hour party, with a priced extension when guests stay longer.</p>
+          </article>
+          <article class="feature highlight">
+            <div class="icon"><i class="bi bi-calendar-week"></i></div>
+            <h3 data-i18n="f13t">Calendar and capacity</h3>
+            <p data-i18n="f13d">Week and month views for every zone, court or room. Shared halls show places left, such as 2 / 40.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><i class="bi bi-person-check"></i></div>
+            <h3 data-i18n="f14t">Live check-in board</h3>
+            <p data-i18n="f14d">Start a walk-in, check in a booking, watch the timer, extend 30 minutes, and take payment on the same board.</p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section alt" id="who">
     <div class="wrap">
-      <h2 data-i18n="whoTitle">Built for shops on the floor and venues that sell time</h2>
-      <p class="section-lead" data-i18n="whoLead">Electronics, furniture and phones. Play areas, sports courts, party rooms, bowling and VR. Pick the setup that matches how you take money.</p>
-      <div class="audience">
-        <article>
-          <h3 data-i18n="who1t">Shop owners</h3>
-          <p data-i18n="who1d">See today's cash, installment money collected, and cash sales profit without waiting for a spreadsheet. Control users, prices, and receipts.</p>
-        </article>
-        <article>
-          <h3 data-i18n="who2t">Cashiers and managers</h3>
-          <p data-i18n="who2d">A POS that is quick at the counter, with PIN login, held bills, and clear next steps for installment collections.</p>
-        </article>
-        <article>
-          <h3 data-i18n="who3t">Venue owners</h3>
-          <p data-i18n="who3d">See today's bookings, who is inside now, and which sessions are overdue. Set packages, hours and capacity for each zone or court.</p>
-        </article>
-        <article>
-          <h3 data-i18n="who4t">Front desk staff</h3>
-          <p data-i18n="who4d">Check guests in, watch the timer, extend a session, add snacks, and close the bill without leaving the board.</p>
-        </article>
+      <h2 data-i18n-biz="whoTitle">Built for shops on the floor and venues that sell time</h2>
+      <p class="section-lead" data-i18n-biz="whoLead">Electronics, furniture and phones. Play areas, sports courts, party rooms, bowling and VR. Pick the setup that matches how you take money.</p>
+      <div class="split-grid audience-split">
+        <div class="split-col split-col--retail" data-biz-col="retail">
+          <div class="split-col-head">
+            <img src="images/scene-shop.jpg" alt="" />
+            <div>
+              <span data-i18n="splitRetailEyebrow">Retail shop</span>
+              <strong data-i18n="whoShopLabel">Shop team</strong>
+            </div>
+          </div>
+          <article>
+            <h3 data-i18n="who1t">Shop owners</h3>
+            <p data-i18n="who1d">See today's cash, profit, income and expenses without waiting for a spreadsheet. Control users, prices, receipts and the action log.</p>
+          </article>
+          <article>
+            <h3 data-i18n="who2t">Cashiers and managers</h3>
+            <p data-i18n="who2d">A POS that is quick at the counter, with PIN login, admin-managed discounts, held bills, and a log of every action.</p>
+          </article>
+        </div>
+        <div class="split-col split-col--booking" data-biz-col="booking">
+          <div class="split-col-head">
+            <img src="images/scene-play.jpg" alt="" />
+            <div>
+              <span data-i18n="splitBookingEyebrow">Booking venue</span>
+              <strong data-i18n="whoVenueLabel">Venue team</strong>
+            </div>
+          </div>
+          <article>
+            <h3 data-i18n="who3t">Venue owners</h3>
+            <p data-i18n="who3d">See today's bookings, who is inside now, and which sessions are overdue. Set packages, hours and capacity for each zone or court.</p>
+          </article>
+          <article>
+            <h3 data-i18n="who4t">Front desk staff</h3>
+            <p data-i18n="who4d">Check guests in, watch the timer, extend a session, add snacks, and close the bill without leaving the board.</p>
+          </article>
+        </div>
       </div>
       <div class="cta-band" style="margin-top:1.4rem">
         <div>
           <h2 data-i18n="bandTitle">Want this running for your business?</h2>
-          <p data-i18n="bandBody">Open the app and set up a shop till or a booking desk for your venue.</p>
+          <p data-i18n="bandBody">Open the app on the computer you already have. Print on your own printer. Check live status from anywhere.</p>
         </div>
-        <a class="btn btn-primary btn-lg" href="https://app.posbright.com" data-i18n="bandCta">Open the app</a>
+        <a class="btn btn-primary btn-lg" href="https://app.posbright.com" target="_blank" rel="noopener noreferrer" data-i18n="bandCta">Open the app</a>
       </div>
     </div>
   </section>
@@ -328,8 +528,8 @@
       </div>
       <div class="contact-card app-card">
         <h2 data-i18n="appTitle">Start in the app</h2>
-        <p class="section-lead" data-i18n="appLead">Sign in or create your business at app.posbright.com. Choose Retail or Booking, then set up the till, stock, or venue calendar.</p>
-        <a class="btn btn-primary btn-lg" href="https://app.posbright.com" data-i18n="appCta">Open the app</a>
+        <p class="section-lead" data-i18n="appLead">Sign in at app.posbright.com on your own device. Choose Retail or Booking, then set up the till, stock, branded receipts, or venue calendar.</p>
+        <a class="btn btn-primary btn-lg" href="https://app.posbright.com" target="_blank" rel="noopener noreferrer" data-i18n="appCta">Open the app</a>
       </div>
     </div>
   </section>
@@ -337,16 +537,40 @@
   <footer>
     <div class="wrap foot">
       <span>© <span id="year">2026</span> POSBright</span>
-      <span data-i18n="footTag">POS, inventory and venue booking</span>
+      <span data-i18n="footTag">Online POS on your devices, live from anywhere</span>
     </div>
   </footer>
+
+  <div class="contact-balloon" id="contactBalloon">
+    <div class="contact-balloon-panel" id="contactPanel" hidden>
+      <a class="contact-balloon-link is-wa" href="https://wa.me/94715418469" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        <span>
+          <strong data-i18n="balloonWhatsApp">WhatsApp</strong>
+          <em>+94 71 541 8469</em>
+        </span>
+      </a>
+      <a class="contact-balloon-link is-mail" href="mailto:info@posbright.com">
+        <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+        <span>
+          <strong data-i18n="balloonEmail">Email</strong>
+          <em>info@posbright.com</em>
+        </span>
+      </a>
+    </div>
+    <button type="button" class="contact-balloon-btn" id="contactBalloonBtn" aria-expanded="false" aria-controls="contactPanel">
+      <i class="bi bi-chat-dots-fill contact-balloon-icon-open" aria-hidden="true"></i>
+      <i class="bi bi-x-lg contact-balloon-icon-close" aria-hidden="true"></i>
+      <span class="contact-balloon-label" data-i18n="balloonContact">Contact us</span>
+    </button>
+  </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <button type="button" id="lightboxClose" aria-label="Close">&times;</button>
     <img id="lightboxImg" alt="" />
   </div>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/i18n.js?v=contact"></script>
+  <script src="js/main.js?v=contact"></script>
 </body>
 </html>
