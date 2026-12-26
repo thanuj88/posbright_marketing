@@ -1,0 +1,18 @@
+---
+description: Attribute Cursor git commits to GitHub user thanuj88
+alwaysApply: true
+---
+
+# Git author for Cursor commits
+
+When creating git commits from Cursor, use GitHub user **thanuj88**. Do not use the machine git identity (`thanujc`) and do not attribute the commit to the Cursor agent.
+
+- Name: `thanuj88`
+- Email: `122872606+thanuj88@users.noreply.github.com`
+- Pass `--author` on the commit. Do not run `git config` to change `user.name` or `user.email`.
+
+```powershell
+git commit --author="thanuj88 <122872606+thanuj88@users.noreply.github.com>" -m @"
+Commit message here.
+"@
+```
